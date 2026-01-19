@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>สุขสันต์วันครอบรอบ ❤️</title>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+    overflow-x:hidden;
+    text-align:center;
+}
+
+/* 🔐 หน้าใส่รหัส */
+#lock {
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+#lock input {
+    padding:12px;
+    font-size:18px;
+    border-radius:10px;
+    border:none;
+    text-align:center;
+}
+
+#lock button {
+    margin-top:15px;
+    padding:12px 30px;
+    font-size:18px;
+    border-radius:25px;
+    border:none;
+    background:#ff4d6d;
+    color:#fff;
+    cursor:pointer;
+}
+
+/* 💖 เนื้อหาเว็บ */
+#content {
+    display:none;
+    padding:40px 20px;
+    color:#fff;
+}
+
+/* 🧸 การ์ตูน */
+#cartoon {
+    width:220px;
+    cursor:pointer;
+    animation: walk 4s infinite alternate;
+    transition: transform 0.3s;
+}
+
+/* เดินซ้ายขวา */
+@keyframes walk {
+    from { transform: translateX(-80px); }
+    to   { transform: translateX(80px); }
+}
+
+/* 💌 กล่องข้อความ */
+#surpriseBox {
+    margin-top:25px;
+    font-size:22px;
+    white-space:pre-line;
+}
+
+/* ❤️ หัวใจ */
+.heart {
+    position:fixed;
+    font-size:20px;
+    animation: explode 1.2s ease-out forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y));
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 หน้าใส่รหัส -->
+<div id="lock">
+    <h1>🔒 สุขสันต์วันครอบรอบ</h1>
+    <input type="password" id="password" placeholder="รหัสวันครอบรอบ">
+    <button onclick="checkPassword()">เข้าไปในได้แล้ว ❤️</button>
+    <p id="error" style="color:red;"></p>
+</div>
+
+<!-- 💖 เว็บจริง -->
+<div id="content">
+
+<!-- 🎵 เพลงรัก -->
+<audio autoplay loop>
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<h1>แตะที่ตัวการ์ตูนนะ 💕</h1>
+
+<!-- 🧸 การ์ตูน -->
+<img src="cartoon1.png" id="cartoon" onclick="cartoonClick()">
+
+<!-- 💌 กล่องข้อความ -->
+<div id="surpriseBox"></div>
+
+<!-- 🔊 เสียงปุ๊ง -->
+<audio id="popSound">
+    <source src="pop.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+/* 🔑 เปลี่ยนรหัสตรงนี้ */
+const correctPassword = "123456";
+
+function checkPassword() {
+    const input = document.getElementById("password").value;
+    if (input === correctPassword) {
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("content").style.display = "block";
+    } else {
+        document.getElementById("error").innerText = "รหัสไม่ถูกต้อง 😢";
+    }
+}
+
+/* 💬 ข้อความเซอร์ไพรส์ */
+const messages = [
+    "ฮัลโหลคนพิเศษของฉัน ❤️",
+    "รู้มั้ยว่าเธอน่ารักมาก",
+    "ทุกวันที่มีเธอ ฉันมีความสุข",
+    "ขอบคุณที่อยู่ข้างกันเสมอ 💕",
+    "รักเธอที่สุดเลยนะ"
+];
+
+let i = 0;
+let happy = false;
+
+function cartoonClick() {
+    const cartoon = document.getElementById("cartoon");
+    const box = document.getElementById("surpriseBox");
+
+    // 🔊 เสียง
+    document.getElementById("popSound").play();
+
+    // 😊 เปลี่ยนหน้าการ์ตูน
+    happy = !happy;
+    cartoon.src = happy ? "cartoon2.png" : "cartoon1.png";
+
+    // 🐥 ดุ๊กดิ๊ก
+    cartoon.style.transform = "scale(1.15)";
+    setTimeout(() => cartoon.style.transform = "scale(1)", 300);
+
+    // 💌 ข้อความทีละบรรทัด
+    if (i < messages.length) {
+        box.innerHTML += messages[i] + "\n";
+        i++;
+    }
+
+    // 💥 หัวใจระเบิด
+    for (let j = 0; j < 18; j++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+        heart.style.setProperty("--x", (Math.random()*400-200)+"px");
+        heart.style.setProperty("--y", (Math.random()*400-200)+"px");
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1200);
+    }
+}
+</script>
+
+</body>
+</html>
